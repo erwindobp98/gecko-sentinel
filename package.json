@@ -1,0 +1,1 @@
+{"description":"Explainable AI agent radar for Solana long-tail tokens, powered by CoinGecko API.","engines":{"node":">=20"},"license":"MIT","name":"gecko-sentinel","private":true,"scripts":{"dev":"node --watch server.mjs","smoke":"node scripts/smoke.mjs","start":"node server.mjs","test":"node --test"},"type":"module","version":"0.1.0"}
