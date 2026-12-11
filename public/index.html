@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gecko Sentinel — Solana Long-Tail Agent Radar</title>
+  <meta name="description" content="Explainable AI agent radar for Solana long-tail tokens, powered by CoinGecko API.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">◉</span><span>Gecko <strong>Sentinel</strong></span></a>
+    <nav><a href="#radar">Radar</a><a href="#agent">Agent</a><a href="#wallet">Solana wallet</a><a href="#method">Method</a></nav>
+    <span id="modeBadge" class="badge loading">Checking data mode…</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Superteam × CoinGecko · Long Tail · AI Agents</p>
+        <h1>Find the signal.<br><span>Respect the risk.</span></h1>
+        <p class="lede">An explainable agent that scans Solana long-tail pools with CoinGecko onchain data, shows exactly why a token looks dangerous or interesting, and keeps a decision log — without executing trades.</p>
+        <div class="hero-actions">
+          <button class="primary" id="scanBtn">Run agent scan</button>
+          <a class="ghost" href="#method">How scoring works</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Agent status">
+        <div class="pulse-row"><span class="pulse"></span> Agent core online</div>
+        <dl>
+          <div><dt>Network</dt><dd>Solana</dd></div>
+          <div><dt>Market source</dt><dd>CoinGecko API</dd></div>
+          <div><dt>Execution</dt><dd>Read-only · no trades</dd></div>
+          <div><dt>LLM dependency</dt><dd>None required</dd></div>
+        </dl>
+        <p id="modeNote">Loading data-source status…</p>
+      </div>
+    </section>
+
+    <div id="warning" class="warning hidden" role="status"></div>
+
+    <section id="radar" class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow">Live radar</p><h2>Solana pool intelligence</h2></div>
+        <div class="controls">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-source="trending">Trending</button>
+            <button class="tab" data-source="new">New pools</button>
+          </div>
+          <form id="searchForm"><input id="searchInput" placeholder="Search symbol, name, or mint" aria-label="Search pools"><button>Search</button></form>
+          <button id="refreshBtn" class="icon-btn" title="Refresh">↻</button>
+        </div>
+      </div>
+      <div class="kpis">
+        <article><span>Pools scanned</span><strong id="kpiPools">—</strong></article>
+        <article><span>Median risk</span><strong id="kpiRisk">—</strong></article>
+        <article><span>High-risk flags</span><strong id="kpiFlags">—</strong></article>
+        <article><span>Watchlist</span><strong id="kpiWatch">0</strong></article>
+      </div>
+      <div id="poolGrid" class="pool-grid"><p class="empty">Scanning pools…</p></div>
+    </section>
+
+    <section class="split">
+      <article class="panel detail" id="detailPanel">
+        <p class="eyebrow">Token inspection</p>
+        <h2 id="detailTitle">Select a pool</h2>
+        <p id="detailMeta" class="muted">The agent will break down liquidity, age, flow, valuation, holders, authorities, and GT Score when available.</p>
+        <canvas id="chart" width="720" height="220" aria-label="Price chart"></canvas>
+        <div id="factorList" class="factors"></div>
+        <div id="detailLinks" class="links"></div>
+      </article>
+
+      <article class="panel agent" id="agent">
+        <p class="eyebrow">Deterministic agent tools</p>
+        <h2>Ask Sentinel</h2>
+        <div class="suggestions">
+          <button>Which pool is safest?</button>
+          <button>Which token should I avoid?</button>
+          <button>Highest opportunity?</button>
+          <button>Review my watchlist</button>
+        </div>
+        <div id="chat" class="chat"><div class="msg agent-msg">I can scan, compare, and explain risk using grounded tool calls. I never execute trades.</div></div>
+        <form id="agentForm" class="agent-form"><input id="agentInput" placeholder="Compare AUR vs KELP, or ask in Indonesian…" autocomplete="off"><button class="primary">Ask</button></form>
+        <h3>Decision log</h3>
+        <ol id="decisionLog" class="decision-log"><li>No decisions yet.</li></ol>
+      </article>
+    </section>
+
+    <section class="split" id="wallet">
+      <article class="panel">
+        <p class="eyebrow">Solana integration</p>
+        <h2>Wallet-aware watchlist</h2>
+        <p class="muted">Connect Phantom or Solflare to sign a watchlist message, or paste any public address to read SOL and SPL token balances through Solana JSON-RPC. No seed phrase, no private key, no transaction.</p>
+        <div class="wallet-actions">
+          <button id="connectBtn" class="primary">Connect wallet</button>
+          <button id="signBtn" class="ghost" disabled>Sign watchlist</button>
+        </div>
+        <form id="walletForm" class="wallet-form"><input id="walletInput" placeholder="Solana wallet address"><button>Read balances</button></form>
+        <div id="walletResult" class="wallet-result muted">No wallet loaded.</div>
+      </article>
+      <article class="panel" id="method">
+        <p class="eyebrow">Method</p>
+        <h2>Explainable by design</h2>
+        <ul class="method-list">
+          <li><strong>Risk 0–100:</strong> liquidity, turnover, pool age, volatility, buy/sell flow, FDV/liquidity, holder concentration, GT Score, mint/freeze authority, honeypot and developer holding.</li>
+          <li><strong>Opportunity 0–100:</strong> momentum, flow and liquidity quality, discounted by risk.</li>
+          <li><strong>Confidence:</strong> rises only when the underlying fields are actually present.</li>
+          <li><strong>Agent:</strong> deterministic tool routing first; an LLM is optional and never required for the core verdict.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>Data powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko API</a> · Onchain DEX data via GeckoTerminal endpoints</span>
+    <span>Not financial advice. Verify mint addresses before acting.</span>
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
