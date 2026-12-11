@@ -143,6 +143,7 @@ export const server = createServer(async (req, res) => {
   }
 });
 
+export default server;
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   server.listen(port, () => console.log(`Gecko Sentinel http://localhost:${port} (${client.configured ? "LIVE CoinGecko" : "DEMO FIXTURE"})`));
 }
